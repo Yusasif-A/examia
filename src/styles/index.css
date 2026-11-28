@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/**
+ * The tokens are the source of truth; this only tells Tailwind about them.
+ * `bg-surface` and `background: var(--surface)` resolve to the same custom
+ * property, so they can never drift, and switching to the light surface stays
+ * one `data-surface` attribute on <html>.
+ */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-high: var(--surface-high);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-pressed: var(--accent-pressed);
+  --color-on-accent: var(--on-accent);
+  --color-accent-tint: var(--accent-tint);
+
+  --color-on-device: var(--on-device);
+  --color-on-device-tint: var(--on-device-tint);
+  --color-cloud: var(--cloud);
+  --color-cloud-tint: var(--cloud-tint);
+  --color-warn: var(--warn);
+  --color-warn-tint: var(--warn-tint);
+  --color-negative: var(--negative);
+  --color-negative-tint: var(--negative-tint);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --radius-card: var(--radius-card);
+  --radius-control: var(--radius-control);
+  --radius-chip: var(--radius-chip);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  background: var(--bg);
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Every number in the product is tabular — scores, counters, token counts,
+   download percentages. A digit that changes width makes a progress readout
+   jitter while you are watching it. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* A horizontal scroller with no visible scrollbar.
+   The native bar is drawn permanently on Windows and sits across the full
+   width of the row, which reads as a broken divider rather than as a hint
+   that the row scrolls. The fade on the right edge carries that hint
+   instead — see the `scroll-fade` wrapper. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Fades the right edge of a scroller so a half-visible chip reads as "there
+   is more" rather than as a clipping bug. Pointer-events off so it never
+   swallows a tap on the chip underneath. */
+.scroll-fade {
+  position: relative;
+}
+
+.scroll-fade::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: 36px;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, var(--bg));
+}
+
+/* Drawn at 360x800. The column IS the layout on a phone — but a 520px strip
+   centred on a 1920px monitor reads as a broken page, not a focused one, so
+   it opens up on wider screens instead of staying phone-shaped forever. */
+.app-column {
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 1024px) {
+  .app-column {
+    max-width: 920px;
+  }
+
+  /* Two columns on a desktop: what you are working from on the left, what to
+     do with it on the right. On a phone these stay stacked in source order,
+     which is the order you actually use them in. */
+  .app-split {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  /* Results read as prose and a 900px-wide quiz option is hard to scan, so
+     this one stays narrow even when the shell is wide. */
+  .app-reading {
+    max-width: 620px;
+    margin-inline: auto;
+  }
+}
+
+/* The textarea a student pastes notes into. Autosize is done in JS; this
+   keeps the scrollbar out of the way until it is actually needed. */
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  resize: none;
+}
+
+::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* The one piece of motion in the app: the pulse under a live microphone and
+   the shimmer on a model that is still downloading. Both are status, not
+   flourish, which is why they survive the reduced-motion rule as a static
+   state rather than disappearing silently. */
+@keyframes hs-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+.hs-pulse {
+  animation: hs-pulse 1.25s ease-in-out infinite;
+}
+
+@keyframes hs-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+.hs-sweep {
+  animation: hs-sweep 1.6s linear infinite;
+}
+
+@keyframes hs-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hs-spin {
+  animation: hs-spin 0.7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* Reduced motion must not mean "no status". A still mic dot stays visible
+     at full opacity instead of blinking. */
+  .hs-pulse,
+  .hs-sweep {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

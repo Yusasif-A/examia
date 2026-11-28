@@ -1,0 +1,19 @@
+{
+  "name": "Hybrid Study Kit",
+  "short_name": "Study Kit",
+  "description": "Your notes into quizzes and flashcards — on-device when it can, cloud when it must.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0B0E17",
+  "theme_color": "#0B0E17",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hybrid Study Kit">
+  <!--
+    An open book whose two pages are the two engines: the left page carries the
+    chip silhouette (on-device, green), the right the cloud (cloud, blue).
+    The same two colors as the route badge, so the icon and the badge teach
+    the same thing.
+  -->
+  <rect width="64" height="64" rx="14" fill="#0B0E17"/>
+
+  <!-- spine -->
+  <path d="M32 18v30" stroke="#9B8DFF" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- left page -->
+  <path d="M32 18.5C28 15.6 22.4 14.6 15.5 15.4a1.6 1.6 0 0 0-1.4 1.6v26.6c0 1 .9 1.7 1.8 1.6 6.2-.7 11.4.2 16.1 2.8"
+        fill="none" stroke="#2DD68C" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- chip on the left page -->
+  <rect x="19.5" y="25" width="9" height="9" rx="1.6" fill="none" stroke="#2DD68C" stroke-width="1.7"/>
+  <path d="M24 22v3M24 34v3M16.5 29.5h3M28.5 29.5h3"
+        stroke="#2DD68C" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- right page -->
+  <path d="M32 18.5c4-2.9 9.6-3.9 16.5-3.1a1.6 1.6 0 0 1 1.4 1.6v26.6c0 1-.9 1.7-1.8 1.6-6.2-.7-11.4.2-16.1 2.8"
+        fill="none" stroke="#4D8DF0" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- cloud on the right page -->
+  <path d="M37.8 33.4h7.4a2.9 2.9 0 0 0 .3-5.8 4 4 0 0 0-7.7-.6 2.95 2.95 0 0 0 0 6.4Z"
+        fill="none" stroke="#4D8DF0" stroke-width="1.7" stroke-linejoin="round"/>
+</svg>

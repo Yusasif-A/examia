@@ -1,0 +1,97 @@
+/* Hybrid Study Kit — design tokens
+ *
+ * Direction: "Midnight Desk" — a dark study surface, because the app is used
+ * at night on a phone, and because a dark ground lets the two route colors
+ * (on-device / cloud) read as signal rather than decoration.
+ *
+ * Rules carried from the reference app and kept here:
+ *  - --accent is the ONLY saturated color allowed on chrome and CTAs.
+ *  - --on-device / --cloud are DATA colors. They mark which engine ran. They
+ *    are never used for buttons, borders or mood. If everything is green the
+ *    badge stops meaning anything.
+ *  - One accent-solid element per screen (the primary action).
+ *  - Numbers that move are tabular.
+ */
+
+:root {
+  /* ─ core palette (raw) ─ */
+  --hs-ink-900: #0b0e17; /* darkest ground */
+  --hs-ink-800: #12172a; /* raised surface */
+  --hs-ink-700: #1b2240; /* higher surface / hover */
+  --hs-ink-500: #111634; /* anchor ink on light */
+
+  --hs-violet-400: #9b8dff; /* accent on dark */
+  --hs-violet-500: #7c6cff; /* accent pressed on dark / accent on light */
+  --hs-violet-600: #5f4fe0; /* pressed on light */
+
+  --hs-green-500: #2dd68c; /* ON-DEVICE on dark */
+  --hs-green-600: #1fa76a; /* ON-DEVICE on light */
+  --hs-blue-500: #4d8df0; /* IN-CLOUD on dark */
+  --hs-blue-600: #2f6fdb; /* IN-CLOUD on light */
+  --hs-amber-500: #f5b544; /* warnings — model downloading, degraded */
+  --hs-red-500: #e4574f; /* wrong answer / failure on dark */
+  --hs-red-600: #c93f38; /* wrong answer / failure on light */
+
+  --hs-paper: #fbf9f5; /* light ground */
+  --hs-paper-raised: #ffffff;
+  --hs-white: #f2f4fb; /* text on dark */
+
+  /* ─ semantic · dark home (default) ─ */
+  --bg: var(--hs-ink-900);
+  --surface: var(--hs-ink-800);
+  --surface-high: var(--hs-ink-700);
+  --text: var(--hs-white);
+  --text-muted: #98a0ba;
+  --accent: var(--hs-violet-400);
+  --accent-pressed: var(--hs-violet-500);
+  --on-accent: #0d0a1e;
+  --accent-tint: rgba(155, 141, 255, 0.14);
+
+  --on-device: var(--hs-green-500);
+  --on-device-tint: rgba(45, 214, 140, 0.13);
+  --cloud: var(--hs-blue-500);
+  --cloud-tint: rgba(77, 141, 240, 0.14);
+  --warn: var(--hs-amber-500);
+  --warn-tint: rgba(245, 181, 68, 0.13);
+  --negative: var(--hs-red-500);
+  --negative-tint: rgba(228, 87, 79, 0.13);
+
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  /* ─ shape ─ */
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --radius-chip: 100px;
+
+  /* ─ type scale (mobile-first) ─ */
+  --font-display: "Space Grotesk", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-body: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-hero: clamp(2rem, 5.5vw, 3.25rem); /* 700, -0.02em, lh 1.05 */
+  --text-h2: clamp(1.375rem, 3.5vw, 1.75rem); /* 700, -0.01em, lh 1.15 */
+  --text-body: 0.9688rem; /* 15.5px, 400, lh 1.6 */
+  --text-label: 0.8125rem; /* 13px, 500 */
+  --text-eyebrow: 0.75rem; /* 12px, 700, 0.14em, uppercase */
+}
+
+/* Light surface — print, and anything a parent or teacher reads. */
+[data-surface="light"] {
+  --bg: var(--hs-paper);
+  --surface: var(--hs-paper-raised);
+  --surface-high: #f1ede6;
+  --text: var(--hs-ink-500);
+  --text-muted: #585f78;
+  --accent: var(--hs-violet-500);
+  --accent-pressed: var(--hs-violet-600);
+  --on-accent: #ffffff;
+  --accent-tint: rgba(124, 108, 255, 0.1);
+  --on-device: var(--hs-green-600);
+  --on-device-tint: rgba(31, 167, 106, 0.1);
+  --cloud: var(--hs-blue-600);
+  --cloud-tint: rgba(47, 111, 219, 0.1);
+  --negative: var(--hs-red-600);
+  --negative-tint: rgba(201, 63, 56, 0.1);
+  --border: rgba(17, 22, 52, 0.12);
+  --border-strong: rgba(17, 22, 52, 0.24);
+}
