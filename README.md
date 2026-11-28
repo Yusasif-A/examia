@@ -299,4 +299,4 @@ Verified by probing, not by reading docs — half the plausible ids do not exist
 
 ## Licence
 
-MIT.
+MIT — see [LICENSE](LICENSE).
