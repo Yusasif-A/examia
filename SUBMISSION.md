@@ -7,7 +7,7 @@ The last section is a pre-submit checklist and is **not** meant to be pasted any
 
 ## Project name
 
-Hybrid Study Kit
+Examiia
 
 ## Tagline (one line)
 
@@ -41,7 +41,7 @@ A Nigerian secondary-school student revising for an exam runs into three walls a
 
 ### The solution
 
-Hybrid Study Kit runs the AI **on the student's own device wherever the browser can**, and falls back to the cloud when it cannot — and it is honest about which one just happened.
+Examiia runs the AI **on the student's own device wherever the browser can**, and falls back to the cloud when it cannot — and it is honest about which one just happened.
 
 That single design decision answers all three walls:
 
