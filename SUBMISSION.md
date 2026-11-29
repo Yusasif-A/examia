@@ -19,7 +19,7 @@ Paste your notes, get a quiz — answered on your own phone when it can be, in t
 | --- | --- |
 | Try it out (live app) | https://examiia.web.app |
 | Repository (public, MIT) | https://github.com/Yusasif-A/examia |
-| Demo video | *paste the YouTube / Vimeo URL here — see the checklist* |
+| Demo video | https://youtu.be/Tf_sE3P72VM |
 
 ## Built with
 
@@ -128,14 +128,14 @@ Against the stated requirements (working demo · public repo with a license · v
 | Open-source license | ✅ MIT `LICENSE` added — GitHub previously reported `license: null` |
 | Working live demo | ✅ https://examiia.web.app returns 200 |
 | Video ≤ 3 min | ✅ 2:56 — `Examia-Demo-V2.mp4` |
-| Video hosted at a public URL | ❌ **not uploaded yet** — Devpost needs a YouTube/Vimeo link, not a file |
+| Video hosted at a public URL | ✅ https://youtu.be/Tf_sE3P72VM |
 | Video contains the project URL | ✅ the outro card shows `examiia.web.app` |
 | Firebase AI Logic does the inference | ✅ `src/firebase/hybrid.ts`, `PREFER_ON_DEVICE` + `inferenceSource` |
 | App Check enabled | ⚠️ debug provider — accepted for submission, but see below |
 
 Three things worth doing before the deadline, in order of how much a judge would notice:
 
-1. **Upload the video and paste the URL in.** The submission cannot be scored without it.
+1. **Confirm the video is public or unlisted, not private.** A private link is unviewable to judges and the submission cannot be scored.
 2. **Read-aloud degrades on the live URL.** `POST /api/voice/tts` returns 404 on `examiia.web.app` because the Cloud Function is not deployed — the project needs the Blaze plan and `firebase deploy --only functions`. The app does fall back to the browser's own `speechSynthesis` and tells the user why, so nothing breaks outright; a judge just hears the robotic voice instead of the natural one the video shows. Worth closing if Blaze is acceptable.
 3. **Swap App Check to reCAPTCHA v3 before judging opens.** The debug token currently ships in the public bundle. Debug tokens are explicitly accepted for submissions, so this is not a rule violation — but anyone who reads the bundle can mint attested calls against the project. The exact four-line swap is documented in `.env`.
 
